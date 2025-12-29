@@ -1,0 +1,97 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene stats>
+      
+      <a-sky src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/360%CB%9A_View-_Very_Well-Preserved_9-Kilometer_Diameter_Impact_Crater_%2833432247000%29.jpg/1200px-360%CB%9A_View-_Very_Well-Preserved_9-Kilometer_Diameter_Impact_Crater_%2833432247000%29.jpg?20240327093002"></a-sky>
+
+      <a-light type="ambient" color="#BBB"></a-light>
+      <a-light type="directional" color="#FFF" intensity="0.6" position="-0.5 6 1"></a-light>
+
+<a-entity id="rubiks-cube" position="1 5 2" scale="2 2 2">
+  
+  <a-box position="-0.51 -0.51 -0.51" scale="0.5 0.5 0.5" color="white"></a-box>
+  <a-box position="0 -0.51 -0.51" scale="0.5 0.5 0.5" color="white"></a-box>
+  <a-box position="0.51 -0.51 -0.51" scale="0.5 0.5 0.5" color="white"></a-box>
+  <a-box position="-0.51 -0.51 0" scale="0.5 0.5 0.5" color="white"></a-box>
+  <a-box position="0 -0.51 0" scale="0.5 0.5 0.5" color="white"></a-box>
+  <a-box position="0.51 -0.51 0" scale="0.5 0.5 0.5" color="white"></a-box>
+  <a-box position="-0.51 -0.51 0.51" scale="0.5 0.5 0.5" color="white"></a-box>
+  <a-box position="0 -0.51 0.51" scale="0.5 0.5 0.5" color="white"></a-box>
+  <a-box position="0.51 -0.51 0.51" scale="0.5 0.5 0.5" color="white"></a-box>
+
+  <a-box position="-0.51 0 -0.51" scale="0.5 0.5 0.5" color="gray"></a-box>
+  <a-box position="0 0 -0.51" scale="0.5 0.5 0.5" color="gray"></a-box>
+  <a-box position="0.51 0 -0.51" scale="0.5 0.5 0.5" color="gray"></a-box>
+  <a-box position="-0.51 0 0" scale="0.5 0.5 0.5" color="red"></a-box> <a-box position="0 0 0" scale="0.5 0.5 0.5" color="black"></a-box> <a-box position="0.51 0 0" scale="0.5 0.5 0.5" color="gray"></a-box>
+  <a-box position="-0.51 0 0.51" scale="0.5 0.5 0.5" color="gray"></a-box>
+  <a-box position="0 0 0.51" scale="0.5 0.5 0.5" color="gray"></a-box>
+  <a-box position="0.51 0 0.51" scale="0.5 0.5 0.5" color="gray"></a-box>
+
+  <a-box position="-0.51 0.51 -0.51" scale="0.5 0.5 0.5" color="orange"></a-box>
+  <a-box position="0 0.51 -0.51" scale="0.5 0.5 0.5" color="orange"></a-box>
+  <a-box position="0.51 0.51 -0.51" scale="0.5 0.5 0.5" color="orange"></a-box>
+  <a-box position="-0.51 0.51 0" scale="0.5 0.5 0.5" color="orange"></a-box>
+  <a-box position="0 0.51 0" scale="0.5 0.5 0.5" color="orange"></a-box>
+  <a-box position="0.51 0.51 0" scale="0.5 0.5 0.5" color="orange"></a-box>
+  <a-box position="-0.51 0.51 0.51" scale="0.5 0.5 0.5" color="orange"></a-box>
+  <a-box position="0 0.51 0.51" scale="0.5 0.5 0.5" color="orange"></a-box>
+  <a-box position="0.51 0.51 0.51" scale="0.5 0.5 0.5" color="orange"></a-box>
+
+</a-entity>
+
+<a-text value="STATHIS" position="-3 5 2" color="orange" width="50"></a-text>
+
+<a-camera position="1 5 5.5"></a-camera>
+    </a-scene>
+<div style="position: fixed; top: 20px; right: 20px; width: 250px; text-align: center; z-index: 1; background: rgba(0,0,0,0.8); padding: 10px; border: 1px solid orange; border-radius: 8px; font-family: Arial; font-size: 12px;">
+    <div style="color: orange; font-weight: bold; margin-bottom: 5px;">ΓΡΑΜΜΕΣ (L/R)</div>
+    <button style="padding: 2px 5px;" onclick="rotateLayer('y', 'top', 90)">Top</button>
+    <button style="padding: 2px 5px;" onclick="rotateLayer('y', 'mid', 90)">Mid</button>
+    <button style="padding: 2px 5px;" onclick="rotateLayer('y', 'bot', 90)">Bot</button>
+    
+    <hr style="border: 0.5px solid #444; margin: 10px 0;">
+    
+    <div style="color: orange; font-weight: bold; margin-bottom: 5px;">ΣΤΗΛΕΣ (U/D)</div>
+    <button style="padding: 2px 5px;" onclick="rotateLayer('x', 'left', 90)">Left</button>
+    <button style="padding: 2px 5px;" onclick="rotateLayer('x', 'center', 90)">Center</button>
+    <button style="padding: 2px 5px;" onclick="rotateLayer('x', 'right', 90)">Right</button>
+</div>
+<script>
+function rotateLayer(axis, layer, degrees) {
+    const cubes = document.querySelectorAll('#rubiks-cube a-box');
+    const worldPos = new THREE.Vector3();
+
+    cubes.forEach(cube => {
+        // Ενημερώνουμε τη μήτρα του αντικειμένου για να έχουμε την ακριβή θέση
+        cube.object3D.updateMatrixWorld();
+        cube.object3D.getWorldPosition(worldPos);
+        
+        let shouldRotate = false;
+
+        // Έλεγχος Γραμμών (Άξονας Y) - Με βάση το position="1 5 2" του rubiks-cube
+        if (axis === 'y') {
+            if (layer === 'top' && worldPos.y > 5.2) shouldRotate = true;
+            if (layer === 'mid' && worldPos.y > 4.8 && worldPos.y < 5.2) shouldRotate = true;
+            if (layer === 'bot' && worldPos.y < 4.8) shouldRotate = true;
+        } 
+        // Έλεγχος Στηλών (Άξονας X) - Με βάση το position="1 5 2" του rubiks-cube
+        else if (axis === 'x') {
+            if (layer === 'left' && worldPos.x < 0.5) shouldRotate = true;
+            if (layer === 'center' && worldPos.x >= 0.5 && worldPos.x <= 1.5) shouldRotate = true;
+            if (layer === 'right' && worldPos.x > 1.5) shouldRotate = true;
+        }
+
+        if (shouldRotate) {
+            let rot = cube.getAttribute('rotation') || {x: 0, y: 0, z: 0};
+            if (axis === 'y') rot.y += degrees;
+            if (axis === 'x') rot.x += degrees;
+            cube.setAttribute('rotation', rot);
+        }
+    });
+}
+</script>
+  </body>
+</html>
